@@ -6,15 +6,35 @@ ROM: FS-UAE's built-in AROS replacement ROM is enough to boot it.
 
 This repository contains:
 
-- `emu/images/1.5.10/` – the original floppy images (boot disk archive
-  `amboot.lha` and disks 02–09), unchanged, from
-  http://download.minix3.org/previous-versions/Amiga/
+- `emu/images/1.5.10/` – the original floppy images, unchanged, from
+  http://download.minix3.org/previous-versions/Amiga/: the boot disk archive
+  `amboot.lha` and, in `floppies/`, the disks 02–09
 - `utils/` – scripts that turn them into working copies for the emulator
   (a bootable ADF from `amboot.lha`, copies of the 720 KB floppies)
 - `emu/config/` – the FS-UAE configuration
 - `disk/1.5.10` – the unpacked contents of the floppies, extracted with Christian
    Vogelgsang's [`minix1-unwrap`](https://github.com/cnvogelg/minix1-unwrap/tree/main)
    so the sources and files can be read directly without an emulator.
+- `disk/1.5.10.1` – the same for the 1.5.10.1 floppy set (see below), in the
+  same layout, so `diff -r disk/1.5.10 disk/1.5.10.1` shows everything the
+  update changed.
+- `archives/aminet/` – the original Aminet archives, unchanged: the base
+  distribution 1.5.10 (`Minix_Amiga.tgz`), the first community update
+  1.5.10.1 (`Minix_Amiga_Upd92.tgz`) and the documentation
+  (`Minix_Amiga_Docs.zip`: the Amiga installation chapter, the user and
+  recompiling chapters, manual pages and FAQs as PDF and text), each with
+  its Aminet `.readme`.
+- `emu/images/1.5.10.1/` – the files of the 1.5.10.1 update, unchanged (boot
+  disk `boot.lzh`, sources `src.tar.Z`, `HOWTOINSTALL`), and in `floppies/`
+  the complete 1.5.10.1 floppy set: the disks 02–09 of 1.5.10 with the
+  update installed as `HOWTOINSTALL` and `src.tar.Z` describe it (programs
+  adapted with `chmem`, sources patched, new include files, `Makedev` and
+  `format`); `floppies/README.md` says what was changed and how. Running
+  1.5.10.1 with a hard disk is work in progress and not yet described here.
+- `emu/roms/` – an empty place for your own Kickstart and expansion ROMs
+  (e.g. from Amiga Forever). They are copyrighted and therefore not part of
+  the repository; git ignores everything in this directory except its
+  `README.md`. 1.5.10 does not need any ROM.
 
 ## License
 
@@ -32,7 +52,7 @@ git clone https://github.com/roodemol/minix-amiga-1.5
 cd minix-amiga-1.5
 utils/lha2adf.sh emu/images/1.5.10/amboot.lha emu/work/1.5.10/minix-boot.adf \
                  'BOOT:Minix -s 0 -e 512'
-utils/copydisks.sh emu/images/1.5.10 emu/work/1.5.10
+utils/copydisks.sh emu/images/1.5.10/floppies emu/work/1.5.10
 fs-uae emu/config/minix-1.5.10.fs-uae
 ```
 
@@ -67,8 +87,8 @@ This means:
 - The floppies 02–09 are **not** ADF files. FS-UAE recognises 737,280-byte
   images with the extension `.img` as PC floppies.
 - The root disk is `disk02`, the `/usr` disk `disk03`.
-- The unpacked file tree in `disk/` is for reading and is **not bootable**.
-  Booting uses the images in `emu/images/1.5.10/`.
+- The unpacked file trees in `disk/` are for reading and are **not
+  bootable**. Booting uses the images in `emu/images/`.
 
 ## 1. Required packages
 
@@ -87,29 +107,52 @@ minix-amiga-1.5/
 ├── LICENSE                      # MINIX BSD licence (Prentice Hall, April 2000)
 ├── README.md                    # this guide
 ├── .gitignore                   # excludes emu/work/
-├── .gitattributes               # marks the images as binary
-├── disk/                      
-│   └── 1.5.10/                  # unpacked file tree (for reading)
+├── .gitattributes               # marks the images and archives as binary
+├── archives/
+│   └── aminet/                  # original Aminet archives, unchanged
+│       ├── Minix_Amiga.tgz      #   base distribution 1.5.10
+│       ├── Minix_Amiga_Upd92.tgz  # update 1.5.10.1
+│       ├── Minix_Amiga_Docs.zip #   documentation (PDF, FAQs)
+│       └── *.readme             #   Aminet descriptions
+├── disk/
+│   ├── 1.5.10/                  # unpacked file tree (for reading)
+│   └── 1.5.10.1/                # the same for the 1.5.10.1 floppy set
 ├── utils/
 │   ├── lha2adf.sh               # bootable ADF from an LHA archive
 │   └── copydisks.sh             # working copies of the 720 KB floppies
 └── emu/
     ├── images/
-    │   └── 1.5.10/              # original images, unchanged
-    │       ├── amboot.lha       #   boot disk (packed)
-    │       ├── disk02 … disk09  #   720 KB PC floppies
-    │       ├── README
-    │       └── index.html
+    │   ├── 1.5.10/              # original images, unchanged
+    │   │   ├── amboot.lha       #   boot disk (packed)
+    │   │   ├── README
+    │   │   ├── index.html
+    │   │   └── floppies/
+    │   │       └── disk02 … disk09  # 720 KB PC floppies
+    │   └── 1.5.10.1/            # files of the 1.5.10.1 update, unchanged
+    │       ├── boot.lzh         #   boot disk (packed)
+    │       ├── src.tar.Z        #   changed sources and patches
+    │       ├── HOWTOINSTALL
+    │       ├── *.README, *.CONTENTS
+    │       └── floppies/        # 1.5.10.1 floppy set (update installed)
+    │           ├── disk02 … disk09
+    │           └── README.md    #   what was changed and how
     ├── config/
     │   └── minix-1.5.10.fs-uae  # FS-UAE configuration
+    ├── roms/                    # your own ROMs, ignored by git
+    │   ├── .gitignore
+    │   └── README.md
     └── work/                    # working copies, not in the repository
         └── 1.5.10/
             ├── minix-boot.adf
             └── disk02.img … disk09.img
 ```
 
-The originals in `emu/images/` are never changed. Everything FS-UAE uses and
+The images in `emu/images/` are never changed. Everything FS-UAE uses and
 writes to is in `emu/work/`, which is created by the two scripts below.
+
+The floppies of 1.5.10 were moved into `floppies/` so that both versions
+have the same layout; the links in `emu/images/1.5.10/index.html` still
+refer to the original layout of the download directory.
 
 ## 3. Creating the working copies
 
@@ -166,17 +209,17 @@ with `used: 666` of 1760 blocks.
 ### 3b. The 720 KB floppies
 
 ```bash
-utils/copydisks.sh emu/images/1.5.10 emu/work/1.5.10
+utils/copydisks.sh emu/images/1.5.10/floppies emu/work/1.5.10
 ```
 
 The script copies every file of exactly 737,280 bytes (80 tracks × 2 sides ×
 9 sectors × 512 bytes) from the original directory to the working directory
 and adds the extension `.img`: `disk02` → `disk02.img` … `disk09` →
-`disk09.img`. Other files such as `amboot.lha` or `README` are skipped.
+`disk09.img`. Other files are skipped.
 
 **Parameters:**
 
-- **Source `emu/images/1.5.10`** – the originals stay unchanged.
+- **Source `emu/images/1.5.10/floppies`** – the originals stay unchanged.
 - **Target `emu/work/1.5.10`** – FS-UAE writes into these copies
   (`writable_floppy_images = 1`), so everything you change in MINIX ends up
   there.
@@ -185,7 +228,7 @@ and adds the extension `.img`: `disk02` → `disk02.img` … `disk09` →
   use `-f`:
 
   ```bash
-  utils/copydisks.sh -f emu/images/1.5.10 emu/work/1.5.10
+  utils/copydisks.sh -f emu/images/1.5.10/floppies emu/work/1.5.10
   ```
 
 ## 4. FS-UAE configuration
@@ -202,7 +245,7 @@ settings:
 | `floppy_drive_1` | `disk02.img` | DF1: – the root disk (`2,9` at the prompt) |
 | `floppy_image_0` … `_8` | all nine images | list for swapping disks in the F12 menu |
 | `writable_floppy_images` | `1` | write changes directly into the working copies instead of overlay files |
-| `kickstart_file` | *not set* | FS-UAE then uses its built-in AROS ROM |
+| `kickstart_file` | *not set* | FS-UAE then uses its built-in AROS ROM; to use your own Kickstart, put it into `emu/roms/` and set `kickstart_file = ../roms/<file>` |
 
 All paths are relative to the configuration file (FS-UAE resolves them
 against its directory, not against the current directory), so it works

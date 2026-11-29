@@ -1,0 +1,28 @@
+mknod ram b 1 0 0; chmod 640 ram
+mknod mem c 1 1; chmod 640 mem
+mknod kmem c 1 2; chmod 640 kmem
+mknod null c 1 3; chmod 666 null
+mknod dd0 b 2 8 0; chmod 666 dd0
+mknod dd1 b 2 9 0; chmod 666 dd1
+mknod rdd0 c 2 8; chmod 666 rdd0
+mknod rdd1 c 2 9; chmod 666 rdd1
+mknod xt0 b 3 224 0; chmod 440 xt0	# A590 XT drive
+mknod xt0p1 b 3 225 0; chmod 640 xt0p1
+mknod xt0p2 b 3 226 0; chmod 640 xt0p2
+mknod xt0p3 b 3 227 0; chmod 640 xt0p3
+mknod xt0p4 b 3 228 0; chmod 640 xt0p4
+mknod s0l0 b 3 0 0; chmod 440 s0l0	# A590/2090/2091/3000 SCSI addr 0
+mknod s0l0p1 b 3 1 0; chmod 640 s0l0p1
+mknod s0l0p2 b 3 2 0; chmod 640 s0l0p2
+mknod s0l0p3 b 3 3 0; chmod 640 s0l0p3
+mknod s0l0p4 b 3 4 0; chmod 640 s0l0p4
+mknod s6l0 b 3 192 0; chmod 440 s6l0	# A3000 internal drive (addr 6)
+mknod s6l0p1 b 3 193 0; chmod 640 s6l0p1
+mknod s6l0p2 b 3 194 0; chmod 640 s6l0p2
+mknod s6l0p3 b 3 195 0; chmod 640 s6l0p3
+mknod s6l0p4 b 3 196 0; chmod 640 s6l0p4
+mknod console c 4 0; chmod 666 console
+mknod tty0 c 4 0; chmod 666 tty0
+mknod tty1 c 4 1; chmod 666 tty1
+mknod tty c 5 0; chmod 666 tty
+mknod lp c 6 0; chmod 222 lp
