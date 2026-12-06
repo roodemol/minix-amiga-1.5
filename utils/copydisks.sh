@@ -4,7 +4,7 @@
 #
 # Usage:   utils/copydisks.sh [-f] source-dir target-dir
 # Example (Amiga MINIX 1.5.10):
-#   utils/copydisks.sh emu/images/1.5.10 emu/work/1.5.10
+#   utils/copydisks.sh emu/images/1.5.10/floppies emu/work/1.5.10
 #
 # Every file in source-dir that is exactly 737280 bytes (80 tracks, 2 sides,
 # 9 sectors of 512 bytes) is copied to target-dir/<name>.img.  The originals

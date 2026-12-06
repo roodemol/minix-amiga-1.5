@@ -1,11 +1,9 @@
-# Amiga MINIX 1.5.10 in FS-UAE (Amiga 500, built-in AROS ROM).
-# Paths are relative to this file.
-# Create the working copies first:
+# Amiga MINIX 1.5.10 in FS-UAE: Amiga 500 with 1 MB, Kickstart 1.3.
+# Paths are relative to this file. Create the working copies first
+# (README.md, section 3):
 #   utils/lha2adf.sh emu/images/1.5.10/amboot.lha emu/work/1.5.10/minix-boot.adf \
 #                    'BOOT:Minix -s 0 -e 512'
-#   utils/copydisks.sh emu/images/1.5.10 emu/work/1.5.10
-# No kickstart_file: without a Kickstart in its Kickstarts directory,
-# FS-UAE uses its built-in AROS ROM.
+#   utils/copydisks.sh emu/images/1.5.10/floppies emu/work/1.5.10
 [fs-uae]
 amiga_model = A500
 chip_memory = 512
@@ -29,3 +27,8 @@ floppy_image_8 = ../work/1.5.10/disk09.img
 
 # Write changes directly into the working copies (not into overlay files)
 writable_floppy_images = 1
+
+# Kickstart 1.3, found by name in FS-UAE's Kickstarts directory
+# (~/Documents/FS-UAE/Kickstarts, e.g. imported from Amiga Forever).
+# If it is missing, FS-UAE warns and starts with its AROS ROM.
+kickstart_file = amiga-os-130.rom

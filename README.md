@@ -1,40 +1,23 @@
 # minix-amiga-1.5
 
-Amiga MINIX 1.5.10 – the original 1991 Prentice Hall release for the
-Commodore Amiga – ready to run in the FS-UAE emulator, without a Kickstart
-ROM: FS-UAE's built-in AROS replacement ROM is enough to boot it.
+Amiga MINIX 1.5 – the original 1991 Prentice Hall release for the Commodore
+Amiga – ready to run in the FS-UAE emulator, either with the original
+Kickstart 1.3 ROM (as in 1991) or, if you have no Kickstart ROM, with
+FS-UAE's built-in AROS replacement ROM. There is one FS-UAE configuration
+for each; section 0 explains what differs.
 
-This repository contains:
+Two versions are included:
 
-- `emu/images/1.5.10/` – the original floppy images, unchanged, from
-  http://download.minix3.org/previous-versions/Amiga/: the boot disk archive
-  `amboot.lha` and, in `floppies/`, the disks 02–09
-- `utils/` – scripts that turn them into working copies for the emulator
-  (a bootable ADF from `amboot.lha`, copies of the 720 KB floppies)
-- `emu/config/` – the FS-UAE configuration
-- `disk/1.5.10` – the unpacked contents of the floppies, extracted with Christian
-   Vogelgsang's [`minix1-unwrap`](https://github.com/cnvogelg/minix1-unwrap/tree/main)
-   so the sources and files can be read directly without an emulator.
-- `disk/1.5.10.1` – the same for the 1.5.10.1 floppy set (see below), in the
-  same layout, so `diff -r disk/1.5.10 disk/1.5.10.1` shows everything the
-  update changed.
-- `archives/aminet/` – the original Aminet archives, unchanged: the base
-  distribution 1.5.10 (`Minix_Amiga.tgz`), the first community update
-  1.5.10.1 (`Minix_Amiga_Upd92.tgz`) and the documentation
-  (`Minix_Amiga_Docs.zip`: the Amiga installation chapter, the user and
-  recompiling chapters, manual pages and FAQs as PDF and text), each with
-  its Aminet `.readme`.
-- `emu/images/1.5.10.1/` – the files of the 1.5.10.1 update, unchanged (boot
-  disk `boot.lzh`, sources `src.tar.Z`, `HOWTOINSTALL`), and in `floppies/`
-  the complete 1.5.10.1 floppy set: the disks 02–09 of 1.5.10 with the
-  update installed as `HOWTOINSTALL` and `src.tar.Z` describe it (programs
-  adapted with `chmem`, sources patched, new include files, `Makedev` and
-  `format`); `floppies/README.md` says what was changed and how. Running
-  1.5.10.1 with a hard disk is work in progress and not yet described here.
-- `emu/roms/` – an empty place for your own Kickstart and expansion ROMs
-  (e.g. from Amiga Forever). They are copyrighted and therefore not part of
-  the repository; git ignores everything in this directory except its
-  `README.md`. 1.5.10 does not need any ROM.
+- **1.5.10**, the original release, on an Amiga 500 with 1 MB of memory
+  (section 3).
+- **1.5.10.1**, the first community update from Aminet (1991), on an
+  Amiga 500 with an 8 MB memory expansion (section 4). Running it with a
+  hard disk is work in progress and not yet described here.
+
+The repository holds the original images and archives unchanged, the
+1.5.10.1 floppy set with the update installed, the unpacked file trees for
+reading, the FS-UAE configurations and a few scripts; section 2 lists
+everything.
 
 ## License
 
@@ -43,22 +26,50 @@ MINIX was relicensed by Prentice Hall under a BSD license in April 2000
 the license applies retroactively to all earlier versions, including
 Amiga MINIX 1.5. See `LICENSE`.
 
-
 ## Quick start
 
 ```bash
 sudo apt install fs-uae lhasa python3-venv git
 git clone https://github.com/roodemol/minix-amiga-1.5
 cd minix-amiga-1.5
+# for Kickstart 1.3: amiga-os-130.rom in ~/Documents/FS-UAE/Kickstarts (section 0)
+```
+
+**1.5.10:**
+
+```bash
 utils/lha2adf.sh emu/images/1.5.10/amboot.lha emu/work/1.5.10/minix-boot.adf \
                  'BOOT:Minix -s 0 -e 512'
 utils/copydisks.sh emu/images/1.5.10/floppies emu/work/1.5.10
+
+# Kickstart 1.3
 fs-uae emu/config/minix-1.5.10.fs-uae
+
+# or: AROS ROM
+fs-uae emu/config/minix-1.5.10-aros.fs-uae
 ```
 
-FS-UAE boots from the working copies in `emu/work/1.5.10/`, created by the two
-scripts: the boot disk `minix-boot.adf` in drive DF0: and the root disk
-`disk02.img` in DF1:. The originals in `emu/images/1.5.10/` stay unchanged.
+**1.5.10.1:**
+
+```bash
+utils/copydisks.sh emu/images/1.5.10.1/floppies emu/work/1.5.10.1
+
+# Kickstart 1.3:
+utils/lha2adf.sh emu/images/1.5.10.1/boot.lzh emu/work/1.5.10.1/minix-boot.adf \
+                 'boot:minix -kmapr boot:minix_keymap -k boot:minix.img'
+fs-uae emu/config/minix-1.5.10.1.fs-uae
+
+# or AROS ROM:
+utils/lha2adf.sh emu/images/1.5.10.1/boot.lzh emu/work/1.5.10.1/minix-boot-aros.adf \
+                 'echo >RAM:memory "0 80000 1 200000 800000 2"
+boot:minix -m RAM:memory -kmapr boot:minix_keymap -k boot:minix.img'
+fs-uae emu/config/minix-1.5.10.1-aros.fs-uae
+```
+
+FS-UAE boots from the working copies in `emu/work/<version>/`, created by
+the two scripts: the boot disk `minix-boot.adf` (with AROS for 1.5.10.1:
+`minix-boot-aros.adf`) in drive DF0: and the root
+disk `disk02.img` in DF1:. The images in `emu/images/` stay unchanged.
 
 1. At “Insert ROOT diskette and hit RETURN (or specify bootdev)” type `2,9`
    and press RETURN. This tells MINIX to read the root disk from drive DF1:
@@ -68,7 +79,7 @@ scripts: the boot disk `minix-boot.adf` in drive DF0: and the root disk
    press RETURN. Disks are only ever swapped this way, in FS-UAE's F12 menu.
 3. Log in as `root` with the password `Geheim`.
 
-Details are in section 5.
+Details are in sections 3d and 4d.
 
 ---
 
@@ -76,19 +87,49 @@ Details are in section 5.
 
 | Part | Format | Read by |
 |---|---|---|
-| `amboot.lha` → **boot disk** | 880 KB AmigaDOS (OFS), volume name `BOOT` | the ROM (boot block, `startup-sequence`) and the MINIX loader `BOOT:Minix`, which loads `BOOT:minix.img` |
+| `amboot.lha` / `boot.lzh` → **boot disk** | 880 KB AmigaDOS (OFS), volume name `BOOT` | the ROM (boot block, `startup-sequence`) and the MINIX loader (`BOOT:Minix`, in 1.5.10.1 `boot:minix`), which loads `minix.img` |
 | `disk02` … `disk09` | 720 KB **PC format** (9 sectors per track), MINIX file system | the MINIX kernel itself (`kernel/floppy.c` reads IBM MFM directly through the Paula hardware) |
 
 This means:
 
 - The ROM is **only needed for starting**: it runs the `startup-sequence`,
   which calls the loader; the loader loads the kernel, and the kernel takes
-  over the hardware. The AROS ROM built into FS-UAE is sufficient for that.
+  over the hardware. Kickstart 1.3 and the AROS ROM built into FS-UAE are
+  both sufficient for that (see below).
 - The floppies 02–09 are **not** ADF files. FS-UAE recognises 737,280-byte
   images with the extension `.img` as PC floppies.
 - The root disk is `disk02`, the `/usr` disk `disk03`.
 - The unpacked file trees in `disk/` are for reading and are **not
   bootable**. Booting uses the images in `emu/images/`.
+
+### Which Kickstart ROM?
+
+Each version has two FS-UAE configurations:
+
+| Configuration | ROM | Set by |
+|---|---|---|
+| `minix-<version>.fs-uae` | **Kickstart 1.3** (`amiga-os-130.rom`, CRC `C4F0F55F`) | `kickstart_file = amiga-os-130.rom` |
+| `minix-<version>-aros.fs-uae` | FS-UAE's built-in **AROS** ROM (CRCs `A63586E4`/`3AD2601F`) | `kickstart_file = internal` |
+
+Kickstart 1.3 is what Amiga MINIX 1.5 was made for. It is copyrighted and
+not part of this repository. With only a file name, FS-UAE looks for it in
+the directory of the configuration and then in its Kickstarts directory
+(`~/Documents/FS-UAE/Kickstarts`); put your ROMs there, e.g. from Amiga
+Forever (encrypted ROMs together with `rom.key`). If
+the file is missing, FS-UAE warns (“Failed to open 'amiga-os-130.rom'”)
+and starts with the AROS ROM instead.
+
+The AROS ROM needs no file but two small workarounds: decimal numbers in
+the loader call (section 3a) and, for 1.5.10.1, a memory map in the
+start-up sequence, which is why 1.5.10.1 has a separate boot disk for it
+(section 4a). `kickstart_file = internal` makes FS-UAE use the AROS ROM
+even if Kickstart ROMs are installed.
+
+Which ROM was used is in the FS-UAE log:
+
+```bash
+grep "Kickstart ROM (" ~/Documents/FS-UAE/Cache/Logs/fs-uae.log.txt
+```
 
 ## 1. Required packages
 
@@ -104,59 +145,63 @@ installed.
 
 ```
 minix-amiga-1.5/
-├── LICENSE                      # MINIX BSD licence (Prentice Hall, April 2000)
-├── README.md                    # this guide
-├── .gitignore                   # excludes emu/work/
-├── .gitattributes               # marks the images and archives as binary
+├── .gitattributes                      # marks the images and archives as binary
+├── .gitignore                          # excludes emu/work/
+├── LICENSE                             # MINIX BSD licence (Prentice Hall, April 2000)
+├── README.md                           # this guide
 ├── archives/
-│   └── aminet/                  # original Aminet archives, unchanged
-│       ├── Minix_Amiga.tgz      #   base distribution 1.5.10
-│       ├── Minix_Amiga_Upd92.tgz  # update 1.5.10.1
-│       ├── Minix_Amiga_Docs.zip #   documentation (PDF, FAQs)
-│       └── *.readme             #   Aminet descriptions
+│   └── aminet/                         # original Aminet archives, unchanged
+│       ├── Minix_Amiga.tgz             # base distribution 1.5.10
+│       ├── Minix_Amiga_Docs.zip        # documentation (PDF, FAQs)
+│       ├── Minix_Amiga_Upd92.tgz       # update 1.5.10.1
+│       └── *.readme                    # Aminet descriptions
 ├── disk/
-│   ├── 1.5.10/                  # unpacked file tree (for reading)
-│   └── 1.5.10.1/                # the same for the 1.5.10.1 floppy set
-├── utils/
-│   ├── lha2adf.sh               # bootable ADF from an LHA archive
-│   └── copydisks.sh             # working copies of the 720 KB floppies
-└── emu/
-    ├── images/
-    │   ├── 1.5.10/              # original images, unchanged
-    │   │   ├── amboot.lha       #   boot disk (packed)
-    │   │   ├── README
-    │   │   ├── index.html
-    │   │   └── floppies/
-    │   │       └── disk02 … disk09  # 720 KB PC floppies
-    │   └── 1.5.10.1/            # files of the 1.5.10.1 update, unchanged
-    │       ├── boot.lzh         #   boot disk (packed)
-    │       ├── src.tar.Z        #   changed sources and patches
-    │       ├── HOWTOINSTALL
-    │       ├── *.README, *.CONTENTS
-    │       └── floppies/        # 1.5.10.1 floppy set (update installed)
-    │           ├── disk02 … disk09
-    │           └── README.md    #   what was changed and how
-    ├── config/
-    │   └── minix-1.5.10.fs-uae  # FS-UAE configuration
-    ├── roms/                    # your own ROMs, ignored by git
-    │   ├── .gitignore
-    │   └── README.md
-    └── work/                    # working copies, not in the repository
-        └── 1.5.10/
-            ├── minix-boot.adf
-            └── disk02.img … disk09.img
+│   ├── 1.5.10/                         # unpacked file tree of the 1.5.10 floppies
+│   └── 1.5.10.1/                       # the same for the 1.5.10.1 floppy set
+├── emu/
+│   ├── config/
+│   │   ├── minix-1.5.10.fs-uae         # 1.5.10, Kickstart 1.3
+│   │   ├── minix-1.5.10-aros.fs-uae    # 1.5.10, AROS ROM
+│   │   ├── minix-1.5.10.1.fs-uae       # 1.5.10.1, Kickstart 1.3
+│   │   └── minix-1.5.10.1-aros.fs-uae  # 1.5.10.1, AROS ROM
+│   ├── images/
+│   │   ├── 1.5.10/                     # original images, unchanged
+│   │   │   ├── README, index.html
+│   │   │   ├── amboot.lha              # boot disk (packed)
+│   │   │   └── floppies/
+│   │   │       └── disk02 … disk09     # 720 KB PC floppies
+│   │   └── 1.5.10.1/                   # files of the 1.5.10.1 update, unchanged
+│   │       ├── HOWTOINSTALL
+│   │       ├── *.README, *.CONTENTS
+│   │       ├── boot.lzh                # boot disk (packed)
+│   │       ├── src.tar.Z               # changed sources and patches
+│   │       └── floppies/               # 1.5.10.1 floppy set (update installed)
+│   │           ├── README.md           # what was changed and how
+│   │           └── disk02 … disk09
+│   └── work/                           # working copies, not in the repository
+│       ├── 1.5.10/
+│       └── 1.5.10.1/
+└── utils/                              # scripts, see section 5
+    ├── copydisks.sh                    # working copies of the 720 KB floppies
+    └── lha2adf.sh                      # bootable ADF from an LHA archive
 ```
 
+| Path | Contents |
+|---|---|
+| `archives/aminet/` | The original Aminet archives, unchanged, each with its Aminet `.readme`: the base distribution 1.5.10 (`Minix_Amiga.tgz`), the documentation (`Minix_Amiga_Docs.zip`: the Amiga installation chapter, the user and recompiling chapters, manual pages and FAQs as PDF and text) and the first community update 1.5.10.1 (`Minix_Amiga_Upd92.tgz`). |
+| `disk/1.5.10/` | The unpacked contents of the 1.5.10 floppies, extracted with Christian Vogelgsang's [`minix1-unwrap`](https://github.com/cnvogelg/minix1-unwrap/tree/main), so that the sources and files can be read without an emulator. `disk02` is the top of the tree, the other floppies are below `usr/`. |
+| `disk/1.5.10.1/` | The same for the 1.5.10.1 floppy set, also made with `minix1-unwrap` and in the same layout: `diff -r disk/1.5.10 disk/1.5.10.1` shows everything the update changed. Section 5 shows how. |
+| `emu/config/` | The FS-UAE configurations, two per version: Kickstart 1.3 and AROS ROM. |
+| `emu/images/1.5.10/` | The original images, unchanged, from http://download.minix3.org/previous-versions/Amiga/: the boot disk archive `amboot.lha` and, in `floppies/`, the disks 02–09. The floppies were moved into `floppies/` so that both versions have the same layout; the links in `index.html` still refer to the original layout of the download directory. |
+| `emu/images/1.5.10.1/` | The files of the 1.5.10.1 update from `Minix_Amiga_Upd92.tgz`, unchanged (boot disk `boot.lzh`, sources `src.tar.Z`, `HOWTOINSTALL`), and in `floppies/` the complete 1.5.10.1 floppy set: the disks 02–09 of 1.5.10 with the update installed as `HOWTOINSTALL` and `src.tar.Z` describe it (programs adapted with `chmem`, sources patched, new include files, `Makedev` and `format`). `floppies/README.md` says what was changed and how. |
+| `emu/work/` | The working copies that FS-UAE uses and writes to, created by the scripts in `utils/`. Not part of the repository. |
+| `utils/` | Scripts that turn the images into working copies for the emulator (section 5). |
+
 The images in `emu/images/` are never changed. Everything FS-UAE uses and
-writes to is in `emu/work/`, which is created by the two scripts below.
+writes to is in `emu/work/`. All commands in this guide are run from the
+top directory of the repository.
 
-The floppies of 1.5.10 were moved into `floppies/` so that both versions
-have the same layout; the links in `emu/images/1.5.10/index.html` still
-refer to the original layout of the download directory.
-
-## 3. Creating the working copies
-
-All commands are run from the top directory of the repository.
+## 3. Amiga MINIX 1.5.10
 
 ### 3a. The boot disk
 
@@ -231,10 +276,11 @@ and adds the extension `.img`: `disk02` → `disk02.img` … `disk09` →
   utils/copydisks.sh -f emu/images/1.5.10/floppies emu/work/1.5.10
   ```
 
-## 4. FS-UAE configuration
+### 3c. FS-UAE configuration
 
-The configuration is in `emu/config/minix-1.5.10.fs-uae`. The essential
-settings:
+The configurations are `emu/config/minix-1.5.10.fs-uae` (Kickstart 1.3)
+and `emu/config/minix-1.5.10-aros.fs-uae` (AROS ROM); they differ only in
+`kickstart_file`. The essential settings:
 
 | Setting | Value | Why |
 |---|---|---|
@@ -245,19 +291,20 @@ settings:
 | `floppy_drive_1` | `disk02.img` | DF1: – the root disk (`2,9` at the prompt) |
 | `floppy_image_0` … `_8` | all nine images | list for swapping disks in the F12 menu |
 | `writable_floppy_images` | `1` | write changes directly into the working copies instead of overlay files |
-| `kickstart_file` | *not set* | FS-UAE then uses its built-in AROS ROM; to use your own Kickstart, put it into `emu/roms/` and set `kickstart_file = ../roms/<file>` |
+| `kickstart_file` | `amiga-os-130.rom` or `internal` | Kickstart 1.3 from FS-UAE's Kickstarts directory, or its built-in AROS ROM (section 0) |
 
 All paths are relative to the configuration file (FS-UAE resolves them
 against its directory, not against the current directory), so it works
 wherever the repository is cloned.
 
-## 5. Starting and using MINIX
+### 3d. Starting and using MINIX
 
 ```bash
-fs-uae emu/config/minix-1.5.10.fs-uae
+fs-uae emu/config/minix-1.5.10.fs-uae        # Kickstart 1.3
+fs-uae emu/config/minix-1.5.10-aros.fs-uae   # or: AROS ROM
 ```
 
-1. AROS boots from `DF0:`, the boot disk `emu/work/1.5.10/minix-boot.adf` that
+1. The Amiga (Kickstart 1.3 or AROS) boots from `DF0:`, the boot disk `emu/work/1.5.10/minix-boot.adf` that
    `utils/lha2adf.sh` created from `amboot.lha` (section 3a). It runs the
    start-up sequence, which calls the MINIX loader, and the loader loads the
    kernel. After a little less than a minute (emulated floppy speed):
@@ -286,7 +333,7 @@ fs-uae emu/config/minix-1.5.10.fs-uae
       (the boot disk is no longer needed once the kernel is running).
    3. Close the menu with **F12** or **ESC**, then press **RETURN** at the
       MINIX prompt.
-  
+
    `/etc/rc` automatically mounts `/dev/dd0` (`DF0:`) on `/usr`, making the
    system binaries in `/usr/bin` available. (If you press RETURN without
    swapping `disk03.img` into `DF0:`, `/etc/rc` reports “/dev/dd0 is not a
@@ -305,7 +352,7 @@ fs-uae emu/config/minix-1.5.10.fs-uae
 The keyboard has the US layout (the start-up sequence does not run
 `SetMap`).
 
-### What is on which floppy
+### 3e. What is on which floppy
 
 From `emu/images/1.5.10/README`, checked against the root directories of the
 images:
@@ -332,3 +379,147 @@ ls /user/bin
 /etc/umount /dev/dd1
 ```
 
+## 4. Amiga MINIX 1.5.10.1
+
+1.5.10.1 is the first update of Amiga MINIX, published on Aminet in 1991
+(`archives/aminet/Minix_Amiga_Upd92.tgz`). It brings a new kernel and loader
+on a new boot disk (`boot.lzh`), a hard disk driver for the Commodore
+controllers (A590, A2090, A2091, A3000) and changed sources (`src.tar.Z`).
+The floppies 02–09 are those of 1.5.10 with the update installed, see
+`emu/images/1.5.10.1/floppies/README.md`. Starting works as for 1.5.10;
+this section describes the differences.
+
+### 4a. The boot disk
+
+The start-up sequence depends on the ROM (section 0, “Which Kickstart
+ROM?”).
+
+**With Kickstart 1.3:**
+
+```bash
+utils/lha2adf.sh emu/images/1.5.10.1/boot.lzh emu/work/1.5.10.1/minix-boot.adf \
+                 'boot:minix -kmapr boot:minix_keymap -k boot:minix.img'
+```
+
+This is the line of the start-up sequence in `boot.lzh`, which needs no
+Workbench commands:
+
+```
+boot:c/cat boot:s/message
+boot:minix -kmapr boot:minix_keymap -k boot:minix.img
+```
+
+- **`-kmapr boot:minix_keymap`** – read the MINIX keymap from the boot disk.
+- **`-k boot:minix.img`** – the kernel image. `-s` and `-e` are not needed:
+  the 1.5.10.1 loader copies the kernel to address 0 and starts it at
+  0x200 by default.
+
+`boot:c/cat boot:s/message` only showed a welcome text and is left out.
+
+**With the AROS ROM:**
+
+```bash
+utils/lha2adf.sh emu/images/1.5.10.1/boot.lzh emu/work/1.5.10.1/minix-boot-aros.adf \
+                 'echo >RAM:memory "0 80000 1 200000 800000 2"
+boot:minix -m RAM:memory -kmapr boot:minix_keymap -k boot:minix.img'
+```
+
+The boot disk gets its own name, `minix-boot-aros.adf`, so that both boot
+disks can exist side by side; `minix-1.5.10.1-aros.fs-uae` uses it. The
+third argument is two lines (the line break inside the quotes is part of
+it). The loader asks AmigaOS where memory is (`TypeOfMem()`), and the
+AROS ROM also reports its own ROM areas (0xE00000, 0xF80000) as memory.
+MINIX then puts data there, and the screen shows white bars instead of
+text. The loader option `-m` gives it the real memory map instead:
+
+- **`echo >RAM:memory "…"`** – writes the memory map to a file in the RAM
+  disk. Each chunk is three hexadecimal numbers: start, size, type
+  (1 = chip, 2 = fast). `0 80000 1` is 512 KB chip RAM at address 0,
+  `200000 800000 2` 8 MB fast RAM at 0x200000, as in the configuration.
+  If you change the memory in the configuration, change this line too.
+- **`-m RAM:memory`** – read the memory map from that file.
+
+This line does not work with Kickstart 1.3: there `echo` is not built
+into the shell but a command in `C:`, which the boot disk does not have
+(“Unknown command echo”).
+
+Either way the script ends with `used: 771` of 1760 blocks.
+
+### 4b. The 720 KB floppies
+
+```bash
+utils/copydisks.sh emu/images/1.5.10.1/floppies emu/work/1.5.10.1
+```
+
+As in section 3b, from the 1.5.10.1 floppy set; `README.md` in that
+directory is skipped.
+
+### 4c. FS-UAE configuration
+
+The configurations are `emu/config/minix-1.5.10.1.fs-uae` (Kickstart 1.3,
+boot disk `minix-boot.adf`) and `emu/config/minix-1.5.10.1-aros.fs-uae`
+(AROS ROM, boot disk `minix-boot-aros.adf`). They differ from 1.5.10 in
+the memory and the paths:
+
+| Setting | Value | Why |
+|---|---|---|
+| `amiga_model` | `A500` | 68000, as for 1.5.10 |
+| `chip_memory` | `512` | 512 KB chip RAM |
+| `slow_memory` | `0` | no slow RAM |
+| `fast_memory` | `8192` | 8 MB memory expansion (Zorro II fast RAM at 0x200000) |
+| `floppy_drive_0`, `floppy_drive_1`, `floppy_image_0` … `_8` | `../work/1.5.10.1/…` | the 1.5.10.1 working copies |
+
+With the AROS ROM, the memory must match the memory map in the start-up
+sequence (section 4a).
+
+### 4d. Starting and using MINIX
+
+```bash
+fs-uae emu/config/minix-1.5.10.1.fs-uae        # Kickstart 1.3
+fs-uae emu/config/minix-1.5.10.1-aros.fs-uae   # or: AROS ROM
+```
+
+The steps are those of section 3d: type `2,9` for the root disk, swap
+`disk03.img` into DF0: with F12, log in as `root` with `Geheim`. With 8 MB
+MINIX reports:
+
+```
+Memory size = 8636K  MINIX = 176K  RAM disk = 160K  Available = 8300K
+```
+
+The keyboard uses the keymap `minix_keymap` from the boot disk.
+
+## 5. Scripts in `utils/`
+
+| Script | Purpose |
+|---|---|
+| `copydisks.sh` | copies the 720 KB floppies as working copies with the extension `.img` (sections 3b, 4b) |
+| `lha2adf.sh` | makes a bootable ADF from an LHA archive, with a new start-up sequence (sections 3a, 4a) |
+
+Each script prints its usage when called without arguments.
+
+How the 1.5.10.1 floppy set was made, and how to do it yourself inside
+MINIX, is described in `emu/images/1.5.10.1/floppies/README.md`.
+
+### Unpacking the floppies into `disk/`
+
+The trees in `disk/` were made with Christian Vogelgsang's
+[`minix1-unwrap`](https://github.com/cnvogelg/minix1-unwrap), which reads
+MINIX floppy images and unpacks the compressed source archives
+(`SRC*.a.Z`). disk02 becomes the top of the tree, the other floppies go
+below `usr/`, and empty directories get a `.gitkeep` so that git keeps
+them. For 1.5.10.1:
+
+```bash
+git clone https://github.com/cnvogelg/minix1-unwrap /tmp/minix1-unwrap
+python3 -m venv /tmp/minix1-unwrap/venv
+/tmp/minix1-unwrap/venv/bin/pip install unlzw3
+U="/tmp/minix1-unwrap/venv/bin/python /tmp/minix1-unwrap/unpack_disk.py"
+F=emu/images/1.5.10.1/floppies
+$U -o disk/1.5.10.1 $F/disk02
+$U -o disk/1.5.10.1/usr $F/disk03 $F/disk04 $F/disk05 $F/disk06 $F/disk07 $F/disk08 $F/disk09
+find disk/1.5.10.1 -type d -empty -exec touch {}/.gitkeep \;
+```
+
+With `emu/images/1.5.10/floppies` and `disk/1.5.10` the same commands give
+`disk/1.5.10` exactly.
