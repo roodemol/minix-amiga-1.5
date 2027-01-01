@@ -1,0 +1,75 @@
+`src.tar.Z' contains the source patches of the second 1.5 AmigaMINIX update
+relative to 1.5.10.1.  You need `aminix1.5.10.1.src.tar.Z' from ftp.cs.vu.nl
+as well as this file.
+
+You can install it by transferring the compressed tarfile to minix (using the
+minix transfer utility on the AmigaDOS side and on the minix side.) There you
+can decompress and untar it onto an empty floppy.  When trying to apply the
+patches you can run out of memory, both on the root filesystem and in patch
+itself.  The first problem can be solved by removing most or all of the
+binaries from /bin, or by using a larger ram disk/root filesystem.  The
+second problem can be solved by giving patch more stack space, with chmem
+(64kb should probably be enough.)
+
+This is the README file from src.tar.Z
+----------------------------------------------------------------------------
+AmigaMINIX 1.5.10.2 feature list (yuck!):
+
+      - Scrolling is now almost ten times faster due to using the copper
+	instead of moving around bitmaps.
+
+      - Support for 32 lines on PAL Amiga's
+	(define PAL_SCREEN in /usr/include/minix/config.h)
+
+      - Virtual consoles are supported.  The current configuration gives you
+	four virtual consoles.  Switching is done by pressing one of the ALT
+	keys on your keyboard and (whilst holding it down) pressing function
+	key `Fn' to select the (n-1)th virtual console.  Virtual console 0
+	is special in that all kernel debug and error output is sent to it.
+	If you have selected a VC other than the console and the kernel
+	sends something to the console two bars will appear, one above and
+	one below the text window, indicating there is console output.
+	These will disapear when you switch to the console to read the
+	output.
+
+      - The cursor blinks.
+
+      - A screen blanker is included.  The screen will automagically blank
+	if there has been no output on the currently displayed VC nor
+	keyboard activity for more than three minutes.  It will immediatly
+	unblank on keyboard activity or output on the current VC.
+
+      - Minix will start with a black on white screen.  You can change the
+	colours for a VC by sending escape sequences.  See the file
+	`README.VDU' for information.
+
+      - Besides the va NORMAL and REVERSE now BOLD and UNDERLINE are also
+	supported.  The video attributes can also be set/reset with DEC
+	vt100 codes.  Also, DEC vt100 stuff for inverting the screen and
+	turning the cursor on or off is supported.  All vt100 codes except
+	scrolling regions are supported.  See `README.VDU' for details.
+
+      - A `new' rs232.c is included which is derived from the current PC/ST
+	version and should be faster than the previous one (though I haven't
+	done any speed tests yet).
+
+      - Some bugs in include files are patched.
+
+      - Machine language string stuff is in the C library as well as faster
+        (un)signed integer divide routines. (From ST 1.5.10.[123])
+
+      - All Makefiles have been revised, and all but the library's Makefiles
+	have descent dependencies now.  Also a `mother' Makefile is included
+	for easy kernel rebuilding. (If you have enough ram that is).
+
+      - New termcap entries which support the more vt100 compatible consoles
+	are supplied.
+
+      - A new login command is provided that starts a shell with argv[0]
+	`-shellname' like a real UNIX login.
+
+      - The 1.6 ps is provided and works completly.
+
+Michael
+EMail: michael@stack.urc.tue.nl
+----------------------------------------------------------------------------

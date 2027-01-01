@@ -1,0 +1,50 @@
+Original Packed Ratio  Date      Time   Type  CRC  Name
+-------- ------  --- --------- -------- ---- ------------
+      24     24   0% 19-Jun-91 21:38:56 -lh0- 6AA2 .info
+     306    156  49% 19-Jun-91 21:38:56 -lh1- B5E6 Disk.info
+   19280  10694  44% 19-Jun-91 21:39:22 -lh1- E8CD minix
+    1930    900  53% 19-Jun-91 21:39:22 -lh1- 2155 minix_keymap
+    4468   2930  34% 19-Jun-91 21:38:56 -lh1- 4830 WbMinix
+    2005    831  58% 19-Jun-91 21:38:56 -lh1- 0037 WbMinix.info
+    5940   3271  44% 12-Jun-91 22:34:58 -lh1- F9F9 c/cat
+   11708   6297  46% 01-Jun-90 00:00:00 -lh1- 4AA2 c/transfer
+    7860   4350  44% 01-Jun-90 00:00:00 -lh1- 6D09 c/transmap
+     232    115  50% 12-Jun-91 21:44:46 -lh1- E398 devs/system-configuration
+     299    182  39% 19-Jun-91 01:38:08 -lh1- D4E8 s/message
+     230    166  27% 19-Jun-91 01:34:32 -lh1- 8067 s/second-startup-sequence
+     237    170  28% 19-Jun-91 01:34:02 -lh1- 9BFA s/startup-sequence
+    1336    900  32% 01-Jun-90 00:00:00 -lh1- 71EE devs/keymaps/m_cdn
+    1356    912  32% 01-Jun-90 00:00:00 -lh1- 0B02 devs/keymaps/m_ch1
+    1356    913  32% 01-Jun-90 00:00:00 -lh1- A3E4 devs/keymaps/m_ch2
+    1316    883  32% 01-Jun-90 00:00:00 -lh1- 31AD devs/keymaps/m_d
+    1336    894  33% 01-Jun-90 00:00:00 -lh1- CDFF devs/keymaps/m_dk
+    1344    900  33% 01-Jun-90 00:00:00 -lh1- C7EC devs/keymaps/m_e
+    1324    892  32% 01-Jun-90 00:00:00 -lh1- C570 devs/keymaps/m_f
+    1304    875  32% 01-Jun-90 00:00:00 -lh1- 5F9A devs/keymaps/m_gb
+    1316    897  31% 01-Jun-90 00:00:00 -lh1- A72E devs/keymaps/m_i
+    1316    889  32% 01-Jun-90 00:00:00 -lh1- 5A95 devs/keymaps/m_is
+    1336    894  33% 01-Jun-90 00:00:00 -lh1- 8FA5 devs/keymaps/m_n
+    1304    875  32% 01-Jun-90 00:00:00 -lh1- 937C devs/keymaps/m_nl
+    1336    894  33% 01-Jun-90 00:00:00 -lh1- 96A5 devs/keymaps/m_s
+     968    617  36% 01-Jun-90 00:00:00 -lh1- 88B7 devs/keymaps/m_usa0
+    1304    883  32% 01-Jun-90 00:00:00 -lh1- 7C23 devs/keymaps/m_usa1
+    1264    847  32% 01-Jun-90 00:00:00 -lh1- CE02 devs/keymaps/m_usa2
+     480    338  29% 12-Jun-91 22:34:04 -lh1- 3427 src/amtools/cat.c
+    4836   1602  66% 01-Jun-90 00:00:00 -lh1- 9036 src/amtools/transmap.c
+     123    112   8% 19-Jun-91 21:22:58 -lh1- 4AE5 src/amtools/wbminix.c
+    5031   1948  61% 19-Jun-91 21:37:20 -lh1- 6BEA src/loader/amtransfer.h
+   19280  10694  44% 19-Jun-91 21:37:20 -lh1- E8CD src/loader/loader
+   19812   7161  63% 19-Jun-91 21:37:20 -lh1- 5214 src/loader/loader.c
+    2606   1376  47% 19-Jun-91 21:37:20 -lh1- 6C15 src/loader/loader.doc
+    2728   1131  58% 19-Jun-91 21:37:20 -lh1- F1E0 src/loader/loaderasm.s
+     109     76  30% 19-Jun-91 21:37:20 -lh1- 0421 src/loader/make.sas
+     469    288  38% 19-Jun-91 21:37:20 -lh1- 6D9F src/loader/makefile
+    2881   1226  57% 01-Jun-90 00:00:00 -lh1- AFED src/amtools/transfer/amtransfer.c
+     704    261  62% 01-Jun-90 00:00:00 -lh1- 77E0 src/amtools/transfer/cia.h
+   16730   5912  64% 01-Jun-90 00:00:00 -lh1- 3ACD src/amtools/transfer/fl.c
+    1017    330  67% 01-Jun-90 00:00:00 -lh1- 6D67 src/amtools/transfer/paula.h
+     264    147  44% 01-Jun-90 00:00:00 -lh1- 1ABA src/amtools/transfer/type.h
+  192512  51098  73% 31-Dec-91 03:18:12 -lh1- 1598 minix.img
+-------- ------  ---
+  344917 127751  62%        45 file(s)
+

@@ -1,0 +1,5 @@
+minix tty0
+minix tty1
+minix tty2
+minix tty3
+vt100 tty4

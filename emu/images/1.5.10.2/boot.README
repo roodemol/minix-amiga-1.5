@@ -1,0 +1,14 @@
+I ftpd this update from gem.stack.urc.tue.nl, directory /pub/aminix1.5.10.2
+	Steven
+------------------------------------------------------------
+
+`boot.lzh' contains the complete boot disk of the second 1.5 AmigaMINIX
+update.  You can install it by extracting it onto an empty floppy called
+BOOT.
+
+Michael
+EMail: michael@stack.urc.tue.nl
+
+
+PS: This file alone is not enough to run AmigaMINIX 1.5.10.2, you will
+    need `src.tar.Z' as well.

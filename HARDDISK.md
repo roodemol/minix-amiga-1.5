@@ -290,7 +290,8 @@ The diagnosis fits all results below:
 | 16 | FS-UAE 3.1.66 | A2000 | 1.3 (34.5) | A590 ROM, no fast RAM, no `-hdc` | max | error | `prod 2, typ d1`; partition table correct; 14 × "Unrecoverable write error" (blocks 24 … 184), then `dd` stops | DMA race, also with FS-UAE's older DMAC emulation |
 | 17 | WinUAE 6.1.1 | A3000 (68020) | AROS + test loader¹ | `scsi0_a3000` | max | error | kernel starts, then `Exception 3 (0) at 2 -> 7`, CPU halted | strongest evidence for the DMA race (section 5) |
 | 18 | WinUAE 6.1.1 | A2000 | AROS | A2091 without ROM, `dmac01`, no fast RAM | max | hangs | `prod 2, typ d1`; partition table correct; then hangs after "RAM disk loaded" | detection confirmed; the hang also happens without a hard disk (AROS + 68000 under WinUAE) |
-| 14 | WinUAE 6.1.1 | A3000 | 3.1 (40.68) | `scsi0_a3000` | real, cycle exact | not run yet | – | planned: with exact timing the emulated SCSI selection may take long enough for the driver to set the DMA first; a pass here would support the diagnosis |
+| 19 | WinUAE 6.1.1 | A3000 (68030) | AROS + test loader¹ | `scsi0_a3000` | real, cycle exact | error | same as 17: `Exception 3 (c) at 10 -> 7`, CPU halted | exact CPU timing does not help; the RDB block again went to address 0 |
+| 14 | WinUAE 6.1.1 | A3000 | 3.1 (40.68) | `scsi0_a3000` | real, cycle exact | error | Kickstart 3.1 starts, `scsi.device present 1`; no partition table after Return | as 13: exact timing does not help with the original ROM either (see also 19) |
 
 ¹ A copy of the loader patched to report `scsi.device present 1` under
 AROS (one `bne` replaced by `nop` at offset `0x133e`), so the A3000 path
@@ -338,9 +339,9 @@ partition is meant for that.
 
 ## 8. Earlier reports
 
-The problem has been seen before. Only the first thread below was read
-in full for this report; the other sources come from a collected overview
-and were not checked in detail.
+The problem has been seen before. The first thread and Karl Jeacle's
+article below were read for this report; the other sources come from a
+collected overview and were not checked in detail.
 
 - **English Amiga Board, "MINIX HDF image trouble with SCSI and XT drives"**
   (rabindranath72, Toni Wilen and others, July 2015 – June 2016,
@@ -361,14 +362,24 @@ and were not checked in detail.
   disk does
   (https://discmaster.textfiles.com/view/30666/NN_1992_19.iso/spool/comp/os/minix/4380).
   Not checked for this report.
-- Karl Jeacle, "AmigaMINIX" (October 1992),
-  http://www.jeacle.ie/pub/articles/minix/. Not checked for this report.
+- Karl Jeacle, "Amiga Minix", CUGI Newsletter (Commodore Users Group of
+  Ireland), October 1992
+  (https://archive.org/download/cugi-newsletters-part-2/CUGI-Newsletter-1992-Oct.pdf;
+  also listed at http://www.jeacle.ie/pub/). He ran 1.5.10 with the
+  1.5.10.2 update and a Commodore SCSI hard disk on a real Amiga: the
+  1.5.10.2 kernel copied to the boot disk, partition sizes worked out by
+  hand, then `mknod` and `mkfs`. The root file system stayed in the RAM
+  disk; he copied it back to disk with scripts before shutting down. The
+  controller model is not named. This shows that the driver did work on
+  real hardware in 1992, which fits section 5: there the SCSI selection
+  took long enough for the DMA to be set up in time.
 
 ## 9. Next steps
 
 1. First finish Amiga MINIX 1.5.10.2 (the second community update). The
-   update does not fix the hard disk problem, but doing it first avoids
-   two parallel branches: the driver fix is then made once, against the
+   update does not fix the hard disk problem – `amwini.c` and `amwini.h`
+   are identical in 1.5.10.1 and 1.5.10.2 – but doing it first avoids two
+   parallel branches: the driver fix is then made once, against the
    1.5.10.2 sources.
 2. Patch `HDrdwr()` so that `WTC`, `SAC` and `ST_DMA` are set before
    `HDrdwr1()` starts the SCSI command.
@@ -376,9 +387,7 @@ and were not checked in detail.
 4. Repeat the data test: first with WinUAE 6.1.1 (fails reliably without
    the fix), then with FS-UAE on the A2000 with A590 (test 16) and the
    A3000 (tests 5, 6).
-5. Optionally run test 14 (WinUAE, exact timing) with the unpatched
-   kernel as a further check of the diagnosis.
-6. Install `/usr` on the hard disk (`HOWTOINSTALL`, with the corrections
+5. Install `/usr` on the hard disk (`HOWTOINSTALL`, with the corrections
    of sections 1 and 7.2) and mount it from `/etc/rc`.
 
 ---
