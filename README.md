@@ -603,9 +603,12 @@ Memory size = 8588K     MINIX = 184K     RAM disk =  160K     Available = 8244K
 
 - **Virtual consoles:** according to `src.README`, hold ALT and press
   F1 … F4 for consoles 0–3; each console has its own login (`/etc/ttys`).
-  Switching has not been tried in FS-UAE yet (an emulator shortcut may
-  take the key combination first). Kernel messages always go to console 0. The serial port is now
-  `/dev/tty4`.
+  Kernel messages always go to console 0. The serial port is now
+  `/dev/tty4`. In FS-UAE on Linux, Alt is the emulator's modifier key and
+  does not reach the Amiga: press Alt+K first to turn on full keyboard
+  emulation, then ALT+F1 … F4 switch consoles. F12 turns keyboard
+  emulation off again. Tested with the AROS ROM and Kickstart 1.3:
+  root logs in on all four consoles.
 - **Screen:** 25 lines of 80 characters (`/etc/termcap` is `termcap.ntsc`
   of the update). After three minutes without output or key presses the
   screen goes black; any key brings it back.
